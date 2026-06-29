@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Barlow } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
+import NoiseTexture from "@/components/NoiseTexture";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-heading",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
-  weight: ["400"],
-  style: "italic",
-});
-
-const barlow = Barlow({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title: "Antigravity — Crafted Digital Experiences Built to Outlast Trends",
-  description: "We are a small studio of designers and engineers shaping brand-defining websites for ambitious companies. Precise typography, cinematic motion, and code you can be proud of.",
+  title: "Kushagra Harit — Senior Product Designer & Creative Developer",
+  description: "Building modern websites, premium web experiences, and high-converting digital products for ambitious brands worldwide.",
   icons: {
     icon: "/favicon.ico",
   },
@@ -31,10 +26,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${barlow.variable} h-full antialiased`}
+      className={`${inter.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full bg-black text-white font-body">
-        {children}
+      <body className="min-h-full bg-[#050505] text-[#FFFFFF] font-sans selection:bg-purple-500/30 selection:text-white">
+        <SmoothScroll>
+          <NoiseTexture />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );
