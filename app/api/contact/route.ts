@@ -24,11 +24,11 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    
+
     // Send email to Kushagra
     const { data, error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
-      to: "kushagraharit@gmail.com", // Kushagra's target address
+      to: "kushagraharit123@gmail.com", // Kushagra's target address
       subject: `New Portfolio Inquiry from ${name}`,
       html: `
         <div style="font-family: sans-serif; max-width: 600px; color: #111;">
