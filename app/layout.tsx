@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Serif, Public_Sans } from "next/font/google";
+import { Instrument_Serif, Barlow } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-heading",
   subsets: ["latin"],
+  weight: ["400"],
+  style: "italic",
 });
 
-const notoSerif = Noto_Serif({
-  variable: "--font-noto-serif",
+const barlow = Barlow({
+  variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const publicSans = Public_Sans({
-  variable: "--font-public-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["300", "400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "Alexandria AI Cafe - The Digital Curator",
-  description: "Experience coffee where 18th-century craft meets predictive bio-algorithms. We tailor every extraction to your precise physical and mental state.",
+  title: "Antigravity — Crafted Digital Experiences Built to Outlast Trends",
+  description: "We are a small studio of designers and engineers shaping brand-defining websites for ambitious companies. Precise typography, cinematic motion, and code you can be proud of.",
   icons: {
-    icon: "/logo.svg",
+    icon: "/favicon.ico",
   },
 };
 
@@ -37,12 +31,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${notoSerif.variable} ${publicSans.variable} h-full antialiased`}
+      className={`${instrumentSerif.variable} ${barlow.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-on-background">
-        <Navbar />
+      <body className="min-h-full bg-black text-white font-body">
         {children}
-        <Footer />
       </body>
     </html>
   );
